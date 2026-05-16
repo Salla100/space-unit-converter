@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Unit Converter — svenamberg.com</title>
+  <meta name="description" content="Space-themed unit converter for distances, velocities, times, masses and temperatures in units that actually matter to space engineers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- Back to svenamberg.com -->
+  <nav class="nav">
+    <a href="https://svenamberg.com" class="home-link">← svenamberg.com</a>
+    <span class="nav-brand">🔭 Space Unit Converter</span>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>Space Unit Converter</h1>
+    <p class="hero-sub">Distances, velocities, times, masses &amp; temperatures<br>in units that actually matter to space engineers</p>
+  </header>
+
+  <!-- Main app -->
+  <main class="container">
+
+    <!-- Category tabs -->
+    <div class="tabs" role="tablist" aria-label="Unit categories">
+      <button class="tab active" data-category="distance"    role="tab" aria-selected="true">Distance</button>
+      <button class="tab"        data-category="velocity"    role="tab">Velocity</button>
+      <button class="tab"        data-category="time"        role="tab">Time</button>
+      <button class="tab"        data-category="mass"        role="tab">Mass</button>
+      <button class="tab"        data-category="temperature" role="tab">Temperature</button>
+      <button class="tab"        data-category="angular"     role="tab">Angular</button>
+      <button class="tab"        data-category="planets"     role="tab">Planets</button>
+    </div>
+
+    <!-- Converter panel (all categories except planets) -->
+    <section class="converter-panel" id="converter-panel" aria-label="Unit converter">
+      <div class="input-row">
+        <input
+          type="number"
+          id="value-input"
+          class="value-input"
+          value="1"
+          aria-label="Value to convert"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <select id="unit-select" class="unit-select" aria-label="Select unit"></select>
+      </div>
+
+      <!-- Temperature references bar (shown only for temp) -->
+      <div class="temp-refs hidden" id="temp-refs">
+        <span class="temp-refs-label">References:</span>
+        <div class="temp-ref-list" id="temp-ref-list"></div>
+      </div>
+
+      <!-- Results list -->
+      <div class="results" id="results" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Context fact card -->
+      <div class="context-card hidden" id="context-card">
+        <div class="context-icon">✦</div>
+        <div class="context-text" id="context-text"></div>
+      </div>
+
+      <!-- Angular diameter calculator (shown only for angular) -->
+      <div class="angular-calc hidden" id="angular-calc">
+        <h3 class="angular-calc-title">Angular Diameter Calculator</h3>
+        <p class="angular-calc-desc">Enter an object's physical size and distance to find its apparent angular size.</p>
+        <div class="angular-calc-inputs">
+          <label>
+            <span>Object diameter</span>
+            <div class="angular-input-row">
+              <input type="number" id="angobj-size" class="angular-input" placeholder="e.g. 1392000" min="0" />
+              <select id="angobj-unit" class="angular-unit-select">
+                <option value="1">m</option>
+                <option value="1000" selected>km</option>
+                <option value="1.495978707e11">AU</option>
+                <option value="9.4607304725808e15">ly</option>
+              </select>
+            </div>
+          </label>
+          <label>
+            <span>Distance to object</span>
+            <div class="angular-input-row">
+              <input type="number" id="angobj-dist" class="angular-input" placeholder="e.g. 149597870.7" min="0" />
+              <select id="angobj-dist-unit" class="angular-unit-select">
+                <option value="1">m</option>
+                <option value="1000" selected>km</option>
+                <option value="1.495978707e11">AU</option>
+                <option value="9.4607304725808e15">ly</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <div class="angular-result hidden" id="angular-result"></div>
+      </div>
+    </section>
+
+    <!-- Planets reference panel -->
+    <section class="planets-panel hidden" id="planets-panel" aria-label="Planet distances reference">
+      <h2 class="planets-title">Planet Distances from the Sun</h2>
+      <p class="planets-sub">Reference distances — perihelion (min), mean, and aphelion (max).</p>
+      <div class="table-wrapper">
+        <table class="planets-table" id="planets-table">
+          <thead>
+            <tr>
+              <th>Planet</th>
+              <th>Min (AU)</th>
+              <th>Mean (AU)</th>
+              <th>Max (AU)</th>
+              <th>Light travel (mean)</th>
+              <th>Mean (km)</th>
+            </tr>
+          </thead>
+          <tbody id="planets-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="planets-scale">
+        <h3>Visual Scale (not to scale — log scale)</h3>
+        <div class="scale-bar-container" id="scale-bar-container"></div>
+      </div>
+    </section>
+
+    <!-- Physical constants panel -->
+    <details class="constants-panel">
+      <summary class="constants-summary">
+        <span>Physical Constants &amp; Reference Values</span>
+        <span class="constants-arrow">▾</span>
+      </summary>
+      <div class="constants-grid" id="constants-grid"></div>
+    </details>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built by <a href="https://svenamberg.com">Sven Amberg</a> &middot; Space Systems Engineer, NTNU &middot; ESA ESOC</p>
+  </footer>
+
+  <script src="data/units.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
